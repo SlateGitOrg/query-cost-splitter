@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "query-cost-splitter"
+version = "0.1.0"
+description = "Cloud-warehouse chargeback that splits per-second credits, 60-second minimums and auto-suspend idle time across concurrent queries."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "query-cost-splitter contributors" }]
+dependencies = [
+  "duckdb>=1.1",
+  "numpy>=2.0",
+  "polars>=1.0",
+  "rich>=13.7",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "pyyaml>=6.0"]
+
+[project.scripts]
+query-cost-splitter = "query_cost_splitter.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/query_cost_splitter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
